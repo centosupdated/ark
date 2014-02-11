@@ -5,7 +5,7 @@
 Name:    ark
 Summary: Archive manager
 Version: 4.10.5
-Release: 1%{?dist}
+Release: 4%{?dist}
 
 License: GPLv2+
 URL:     http://utils.kde.org/projects/ark 
@@ -20,10 +20,15 @@ Source0: http://download.kde.org/%{stable}/%{version}/src/%{name}-%{version}.tar
 ## upstreamable patches
 # libkerfuffle namelink_skip
 Patch50: ark-4.7.80-namelink_skip.patch
+
 # https://git.reviewboard.kde.org/r/107635/
 Patch52: ark-4.9.97-r107635.patch
+
 # https://git.reviewboard.kde.org/r/107634/
 Patch53: ark-4.9.97-improve_subfolder_autodetection.patch
+
+# drop lha/rar/7z, we don't have it in rhel
+Patch54: ark-4.10.5-misc.patch
 
 ## upstream patches
 
@@ -75,7 +80,9 @@ Provides:  kdeutils-ark-libs = 6:%{version}-%{release}
 %patch50 -p1 -b .namelink_skip
 %patch52 -p1 -b .r107635
 %patch53 -p1 -b .improve_subfolder_autodetection
-
+%if 0%{?rhel}
+%patch54 -p1 -b .misc
+%endif
 
 %build
 mkdir -p %{_target_platform}
@@ -134,6 +141,15 @@ fi
 
 
 %changelog
+* Mon Feb 10 2014 Than Ngo <than@redhat.com> - 4.10.5-4
+- don't include rar/7z/lha plugins in rhel
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.10.5-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.10.5-2
+- Mass rebuild 2013-12-27
+
 * Sun Jun 30 2013 Than Ngo <than@redhat.com> - 4.10.5-1
 - 4.10.5
 
