@@ -1,0 +1,14 @@
+diff -up ark-4.10.5/plugins/CMakeLists.txt.than ark-4.10.5/plugins/CMakeLists.txt
+--- ark-4.10.5/plugins/CMakeLists.txt.than	2014-02-10 16:27:56.907948243 +0100
++++ ark-4.10.5/plugins/CMakeLists.txt	2014-02-10 16:28:32.111948772 +0100
+@@ -19,10 +19,7 @@ if (LIBARCHIVE_FOUND)
+     endif( HAVE_LIBARCHIVE_READ_DISK_API )
+ endif (LIBARCHIVE_FOUND)
+ 
+-add_subdirectory( clirarplugin )
+-add_subdirectory( cli7zplugin )
+ add_subdirectory( clizipplugin )
+ add_subdirectory( libsinglefileplugin )
+-add_subdirectory( clilhaplugin )
+ 
+ set(SUPPORTED_ARK_MIMETYPES "${SUPPORTED_ARK_MIMETYPES}" PARENT_SCOPE)
